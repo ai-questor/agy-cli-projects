@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>BigQuery Release Radar - Google Cloud Release Notes Dashboard</title>
+    <meta name="description" content="A premium real-time dashboard to monitor, search, and filter BigQuery Release Notes, with integrated social sharing functionality.">
+    <meta name="author" content="BigQuery Release Radar">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database-zap"><path d="M3 5V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5"/><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2"/><path d="M3 12h18"/><path d="M21 5v7"/><path d="M3 5v7"/><path d="m19 17-4 4v-3H9v-2h6V13Z"/></svg>
+                <h1>BigQuery Release Radar</h1>
+            </a>
+            <div class="controls">
+                <button id="refresh-btn" class="btn" aria-label="Refresh release notes feed">
+                    <i id="refresh-icon" data-lucide="refresh-cw"></i> Refresh Feed
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Stats Dashboard -->
+        <section class="stats-grid" aria-label="Updates statistics">
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i data-lucide="rss"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Updates</h3>
+                    <p id="stat-total">-</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon feature">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Features</h3>
+                    <p id="stat-features">-</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon change">
+                    <i data-lucide="git-branch"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Changes</h3>
+                    <p id="stat-changes">-</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon deprecation">
+                    <i data-lucide="alert-triangle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Deprecations</h3>
+                    <p id="stat-deprecations">-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters & Search Controls -->
+        <section class="filter-bar" aria-label="Search and Filter Controls">
+            <div class="search-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="search-input" class="search-input" placeholder="Search updates by keyword, date, type..." aria-label="Search updates">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Updates</button>
+                <button class="filter-btn" data-filter="Feature">Features</button>
+                <button class="filter-btn" data-filter="Change">Changes</button>
+                <button class="filter-btn" data-filter="Deprecation">Deprecations</button>
+            </div>
+        </section>
+
+        <!-- Feed List of Updates -->
+        <section id="feed-container" class="feed-container" aria-label="BigQuery Release Notes feed">
+            <!-- Dynamically populated card feed -->
+        </section>
+        
+    </main>
+
+    <!-- Floating Action Bar for Selected Cards -->
+    <div id="floating-bar" class="floating-bar" aria-live="polite">
+        <span class="floating-text">1 update selected</span>
+        <button id="floating-share-btn" class="btn" aria-label="Compose tweet for selected update">
+            <i data-lucide="twitter"></i> Tweet Update
+        </button>
+        <button id="floating-close-btn" class="btn btn-secondary" style="padding: 0.6rem;" aria-label="Cancel selection">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <!-- Tweet Composer Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title" class="modal-title">
+                    <i data-lucide="twitter"></i> Compose Tweet
+                </h2>
+                <button id="modal-close" class="modal-close" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea id="composer-area" class="composer-area" placeholder="What's happening?" maxlength="500"></textarea>
+                
+                <div class="composer-preview">
+                    <strong>Attached link:</strong> <span id="composer-preview">-</span>
+                </div>
+                
+                <div class="composer-footer">
+                    <span id="char-counter" class="char-counter">0 / 280</span>
+                    <button id="btn-tweet-now" class="btn-tweet-now">
+                        Post to X
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
